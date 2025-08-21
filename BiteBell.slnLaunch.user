@@ -1,0 +1,27 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "BiteBell.API\\BiteBell.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "BiteBell.OrderAPI\\BiteBell.OrderAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "BiteBell.MenuAPI\\BiteBell.MenuAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "OrderItem\\BiteBell.OrderItemAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "BiteBell.OrderStatusAPI\\BiteBell.OrderStatusAPI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

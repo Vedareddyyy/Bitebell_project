@@ -1,0 +1,6 @@
+@BiteBell.OrderStatusAPI_HostAddress = http://localhost:5272
+
+GET {{BiteBell.OrderStatusAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
