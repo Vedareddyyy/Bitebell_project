@@ -144,3 +144,4 @@ C:\AzureDemos\BiteBell\BiteBell.AuthAPI\bin\Debug\net8.0\Swashbuckle.AspNetCore.
 C:\AzureDemos\BiteBell\BiteBell.AuthAPI\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\AzureDemos\BiteBell\BiteBell.AuthAPI\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 C:\AzureDemos\BiteBell\BiteBell.AuthAPI\obj\Debug\net8.0\BiteBell.AuthAPI.MvcApplicationPartsAssemblyInfo.cs
+C:\AzureDemos\BiteBell\BiteBell.AuthAPI\obj\Debug\net8.0\BiteBell.AuthAPI.sourcelink.json

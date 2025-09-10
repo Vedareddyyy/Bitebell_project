@@ -12,8 +12,8 @@ namespace BiteBell.Data
 
         // Tables
         public DbSet<User> Users { get; set; }
-        public DbSet<Role> Roles { get; set; }
-        public DbSet<UserRole> UserRoles { get; set; }
+        //public DbSet<Role> Roles { get; set; }
+        //public DbSet<UserRole> UserRoles { get; set; }
         public DbSet<MenuItem> MenuItems { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderItem> OrderItems { get; set; }
@@ -26,9 +26,7 @@ namespace BiteBell.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Composite key for UserRoles
-            modelBuilder.Entity<UserRole>()
-                .HasKey(ur => new { ur.UserId, ur.RoleId });
+          
 
             // Add foreign key relationships if you want (optional for now)
         }

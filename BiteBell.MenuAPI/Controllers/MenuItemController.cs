@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using BiteBell.MenuAPI.Models;
-using BiteBell.MenuAPI.Services;
+﻿using BiteBell.MenuAPI.Models;
+using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
+using System.Text;
 
 namespace BiteBell.MenuAPI.Controllers
 {
@@ -8,50 +9,90 @@ namespace BiteBell.MenuAPI.Controllers
     [ApiController]
     public class MenuItemController : ControllerBase
     {
-        private readonly IMenuItemService _menuItemService;
 
-        public MenuItemController(IMenuItemService menuItemService)
+        private readonly HttpClient _httpClient;
+        //private readonly string _baseUrl = "https://localhost:7212"; // MainAPI base URL
+
+        public MenuItemController()
         {
-            _menuItemService = menuItemService;
+            _httpClient = new HttpClient();
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetMenuItems()
         {
-            var items = await _menuItemService.GetAllMenuItemsAsync();
-            return Ok(items);
+            List<MenuItemDTO> MenuItemlist = new List<MenuItemDTO>();
+            var response = await _httpClient.GetAsync("https://localhost:7212/api/MenuItem");
+
+            if (response.IsSuccessStatusCode)
+            {
+                string data = await response.Content.ReadAsStringAsync();
+                MenuItemlist = JsonConvert.DeserializeObject<List<MenuItemDTO>>(data);
+            }
+
+            return Ok(MenuItemlist);
         }
 
+        // GET: api/MenuItem/{id}
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(int id)
+        public async Task<IActionResult> GetMenuItemById(int id)
         {
-            var item = await _menuItemService.GetMenuItemByIdAsync(id);
-            if (item == null) return NotFound();
-            return Ok(item);
+
+            var response = await _httpClient.GetAsync($"https://localhost:7212/api/MenuItem/{id}");
+
+            if (response.IsSuccessStatusCode)
+            {
+                string data = await response.Content.ReadAsStringAsync();
+                var item = JsonConvert.DeserializeObject<MenuItemDTO>(data);
+                return Ok(item);
+            }
+
+            return NotFound("Items not found");
         }
 
+        // POST: api/MenuItem
         [HttpPost]
-        public async Task<IActionResult> Create(MenuItem menuItem)
+        public async Task<IActionResult> AddMenuItem(MenuItemDTO dto)
         {
-            await _menuItemService.CreateMenuItemAsync(menuItem);
-            return CreatedAtAction(nameof(GetById), new { id = menuItem.Id }, menuItem);
+            var json = JsonConvert.SerializeObject(dto);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PostAsync("https://localhost:7212/api/MenuItem", content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                var result = await response.Content.ReadAsStringAsync();
+                int itemId = int.Parse(result);
+                return Ok(itemId);
+            }
+            return BadRequest("Error creating item");
         }
 
+        // PUT: api/MenuItem/{id}
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, MenuItem menuItem)
+        public async Task<IActionResult> UpdateMenuItem(int id, MenuItemDTO dto)
         {
-            if (id != menuItem.Id) return BadRequest();
-            var updated = await _menuItemService.UpdateMenuItemAsync(menuItem);
-            if (!updated) return NotFound();
-            return NoContent();
+            var json = JsonConvert.SerializeObject(dto);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PutAsync($"https://localhost:7212/api/MenuItem/{id}", content);
+
+            if (response.IsSuccessStatusCode)
+                return Ok("Updated");
+
+            return NotFound("Error creating item");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var deleted = await _menuItemService.DeleteMenuItemAsync(id);
-            if (!deleted) return NotFound();
-            return NoContent();
-        }
+        // DELETE: api/inventory/{id}
+        //[HttpDelete("{id}")]
+        //public async Task<IActionResult> DeleteMenuItem(int id)
+        //{
+        //    var response = await _httpClient.DeleteAsync($"https://localhost:7212/api/MenuItem/{id}");
+
+        //    if (!response.IsSuccessStatusCode)
+        //        return StatusCode((int)response.StatusCode, "Error deleting in Main API");
+
+        //    return Ok("Inventory deleted successfully.");
+        //}
     }
 }

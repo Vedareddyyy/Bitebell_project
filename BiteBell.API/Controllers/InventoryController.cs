@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using BiteBell.Repositories;
 using BiteBell.Models;
+using BiteBell.API.Models;
 
 namespace BiteBell.Controllers
 {
@@ -35,7 +36,10 @@ namespace BiteBell.Controllers
         {
             await _repository.Add(inventory);
             return CreatedAtAction(nameof(GetById), new { id = inventory.InventoryId }, inventory);
+
         }
+
+
 
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, Inventory inventory)
@@ -45,11 +49,12 @@ namespace BiteBell.Controllers
             return NoContent();
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            await _repository.Delete(id);
-            return NoContent();
-        }
+        //[HttpDelete("{id}")]
+        //public async Task<IActionResult> ByItemId(int id)
+        //{
+            
+        //    await _repository.Delete(id);
+        //    return NoContent();
+        //}
     }
 }

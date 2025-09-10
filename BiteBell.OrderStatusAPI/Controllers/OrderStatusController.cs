@@ -1,6 +1,7 @@
 ﻿using BiteBell.OrderStatusAPI.Models;
-using BiteBell.OrderStatusAPI.Services;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
+using System.Text;
 
 namespace BiteBell.OrderStatusAPI.Controllers
 {
@@ -8,49 +9,89 @@ namespace BiteBell.OrderStatusAPI.Controllers
     [Route("api/[controller]")]
     public class OrderStatusController : ControllerBase
     {
-        private readonly IOrderStatusService _service;
 
-        public OrderStatusController(IOrderStatusService service)
+        private readonly HttpClient _httpClient;
+        //private readonly string _baseUrl = "https://localhost:7212"; // MainAPI base URL
+
+        public OrderStatusController()
         {
-            _service = service;
+            _httpClient = new HttpClient();
         }
+
+
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<OrderStatus>>> GetAll()
+        public async Task<IActionResult> GetOrderStatus()
         {
-            var statuses = await _service.GetAllAsync();
-            return Ok(statuses);
+            List<OrderStatusDTO> OrderStatuslist = new List<OrderStatusDTO>();
+            var response = await _httpClient.GetAsync("https://localhost:7212/api/OrderStatus");
+
+            if (response.IsSuccessStatusCode)
+            {
+                string data = await response.Content.ReadAsStringAsync();
+                OrderStatuslist = JsonConvert.DeserializeObject<List<OrderStatusDTO>>(data);
+            }
+
+            return Ok(OrderStatuslist);
         }
 
+        // GET: api/OrderStatus/{id}
         [HttpGet("{id}")]
-        public async Task<ActionResult<OrderStatus>> GetById(int id)
+        public async Task<IActionResult> GetOrderStatusById(int id)
         {
-            var status = await _service.GetByIdAsync(id);
-            if (status == null) return NotFound();
-            return Ok(status);
+
+            var response = await _httpClient.GetAsync($"https://localhost:7212/api/OrderStatus/{id}");
+
+            if (response.IsSuccessStatusCode)
+            {
+                string data = await response.Content.ReadAsStringAsync();
+                var item = JsonConvert.DeserializeObject<OrderStatusDTO>(data);
+                return Ok(item);
+            }
+
+            return NotFound("Not found");
         }
 
+        // POST: api/OrderStatus
         [HttpPost]
-        public async Task<ActionResult<OrderStatus>> Create(OrderStatus status)
+        public async Task<IActionResult> AddOrderStatus(OrderStatusDTO dto)
         {
-            var created = await _service.CreateAsync(status);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            var json = JsonConvert.SerializeObject(dto);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PostAsync("https://localhost:7212/api/OrderStatus", content);
+
+            if (response.IsSuccessStatusCode)
+                return Ok("Created");
+
+            return NotFound("Error creating item");
         }
 
+        // PUT: api/OrderStatus/{id}
         [HttpPut("{id}")]
-        public async Task<ActionResult<OrderStatus>> Update(int id, OrderStatus status)
+        public async Task<IActionResult> UpdateOrderStatus(int id, OrderStatusDTO dto)
         {
-            var updated = await _service.UpdateAsync(id, status);
-            if (updated == null) return NotFound();
-            return Ok(updated);
+            var json = JsonConvert.SerializeObject(dto);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PutAsync($"https://localhost:7212/api/OrderStatus/{id}", content);
+
+            if (response.IsSuccessStatusCode)
+                return Ok("Updated");
+
+            return NotFound("Error creating item");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var result = await _service.DeleteAsync(id);
-            if (!result) return NotFound();
-            return NoContent();
-        }
+        //// DELETE: api/inventory/{id}
+        //[HttpDelete("{id}")]
+        //public async Task<IActionResult> DeleteInventory(int id)
+        //{
+        //    var response = await _httpClient.DeleteAsync($"https://localhost:7212/api/OrderStatus/{id}");
+
+        //    if (!response.IsSuccessStatusCode)
+        //        return StatusCode((int)response.StatusCode, "Error deleting in Main API");
+
+        //    return Ok("Inventory deleted successfully.");
+        //}
     }
 }

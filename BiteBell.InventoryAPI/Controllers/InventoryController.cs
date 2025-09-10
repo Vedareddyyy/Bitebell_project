@@ -1,65 +1,100 @@
-﻿using BiteBell.InventoryAPI.Models;
-using BiteBell.InventoryAPI.Services;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.Text.Json;
+using System.Text;
+using BiteBell.InventoryAPI.DTOs;
+using Newtonsoft.Json;
 
 namespace BiteBell.InventoryAPI.Controllers
 {
-    [ApiController]
     [Route("api/[controller]")]
+    [ApiController]
     public class InventoryController : ControllerBase
     {
-        private readonly IInventoryService _inventoryService;
-
-        public InventoryController(IInventoryService inventoryService)
+        private readonly HttpClient _httpClient;
+        public InventoryController()
         {
-            _inventoryService = inventoryService;
+            _httpClient = new HttpClient();
         }
+
+
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Inventory>>> GetAll()
+        public async Task<IActionResult> GetInventory()
         {
-            var inventories = await _inventoryService.GetAllInventoriesAsync();
-            return Ok(inventories);
+            //List<InventoryDTO> inventorylist = new List<InventoryDTO>();
+            var response = await _httpClient.GetAsync("https://localhost:7212/api/Inventory");
+
+            if (!response.IsSuccessStatusCode)
+                return StatusCode((int)response.StatusCode, "Error fetching inventory from Main API");
+
+            var data = await response.Content.ReadAsStringAsync();
+            var inventoryList = JsonConvert.DeserializeObject<List<InventoryDTO>>(data);
+
+            return Ok(inventoryList);
         }
 
+        // GET: api/inventory/{id}
         [HttpGet("{id}")]
-        public async Task<ActionResult<Inventory>> GetById(int id)
+        public async Task<IActionResult> GetInventoryById(int id)
         {
-            var inventory = await _inventoryService.GetInventoryByIdAsync(id);
-            if (inventory == null)
-                return NotFound();
 
-            return Ok(inventory);
+            var response = await _httpClient.GetAsync($"https://localhost:7212/api/Inventory/{id}");
+
+            if (!response.IsSuccessStatusCode)
+                return NotFound("Item not found in Main API");
+
+            var data = await response.Content.ReadAsStringAsync();
+            var item = JsonConvert.DeserializeObject<InventoryDTO>(data);
+
+            return Ok(item);
         }
 
+        // POST: api/inventory
         [HttpPost]
-        public async Task<ActionResult<Inventory>> Create(Inventory inventory)
+        public async Task<IActionResult> AddInventory(InventoryCreateDTO dto)
         {
-            var created = await _inventoryService.CreateInventoryAsync(inventory);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            var json = JsonConvert.SerializeObject(dto);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+
+            var response = await _httpClient.PostAsync("https://localhost:7212/api/Inventory", content);
+
+            if (!response.IsSuccessStatusCode)
+                return StatusCode((int)response.StatusCode, "Error creating inventory in Main API");
+
+            var data = await response.Content.ReadAsStringAsync();
+            var createdInventory = JsonConvert.DeserializeObject<InventoryDTO>(data);
+
+            return Ok(createdInventory);
         }
 
+        // PUT: api/inventory/{id}
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, Inventory inventory)
+        public async Task<IActionResult> UpdateInventory(int id, InventoryDTO dto)
         {
-            if (id != inventory.Id)
-                return BadRequest("ID mismatch");
+            var json = JsonConvert.SerializeObject(dto);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
 
-            var success = await _inventoryService.UpdateInventoryAsync(inventory);
-            if (!success)
-                return NotFound();
+            var response = await _httpClient.PutAsync($"https://localhost:7212/api/Inventory/{id}", content);
 
-            return NoContent();
+            if (response.IsSuccessStatusCode)
+                return Ok("Updated");
+
+            return NotFound("Error updating inventory in Main API");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var success = await _inventoryService.DeleteInventoryAsync(id);
-            if (!success)
-                return NotFound();
+        // DELETE: api/inventory/{id}
+        //[HttpDelete("{id}")]
+        //public async Task<IActionResult> DeleteInventory(int id)
+        //{
+        //    var response = await _httpClient.DeleteAsync($"https://localhost:7212/api/Inventory/{id}");
 
-            return NoContent();
-        }
+        //    if (!response.IsSuccessStatusCode)
+        //        return StatusCode((int)response.StatusCode, "Error deleting in Main API");
+
+        //    return Ok("Inventory deleted successfully.");
+        //}
     }
 }
+

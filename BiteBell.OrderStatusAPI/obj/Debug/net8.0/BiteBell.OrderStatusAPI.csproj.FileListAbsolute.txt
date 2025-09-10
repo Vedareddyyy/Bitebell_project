@@ -137,3 +137,5 @@ C:\AzureDemos\BiteBell\BiteBell.OrderStatusAPI\obj\Debug\net8.0\refint\BiteBell.
 C:\AzureDemos\BiteBell\BiteBell.OrderStatusAPI\obj\Debug\net8.0\BiteBell.OrderStatusAPI.pdb
 C:\AzureDemos\BiteBell\BiteBell.OrderStatusAPI\obj\Debug\net8.0\BiteBell.OrderStatusAPI.genruntimeconfig.cache
 C:\AzureDemos\BiteBell\BiteBell.OrderStatusAPI\obj\Debug\net8.0\ref\BiteBell.OrderStatusAPI.dll
+C:\AzureDemos\BiteBell\BiteBell.OrderStatusAPI\obj\Debug\net8.0\BiteBell.OrderStatusAPI.sourcelink.json
+C:\AzureDemos\BiteBell\BiteBell.OrderStatusAPI\bin\Debug\net8.0\Newtonsoft.Json.dll

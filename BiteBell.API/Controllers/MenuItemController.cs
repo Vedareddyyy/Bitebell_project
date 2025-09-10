@@ -3,7 +3,7 @@ using BiteBell.Models;
 using BiteBell.Repositories;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-
+using System.CodeDom.Compiler;
 
 namespace BiteBell.Controllers
 {
@@ -37,7 +37,8 @@ namespace BiteBell.Controllers
         public async Task<ActionResult> Add(MenuItem item)
         {
             await _menuItemRepo.Add(item);
-            return CreatedAtAction(nameof(GetById), new { id = item.ItemId }, item);
+            return Ok(item.ItemId);
+             
         }
 
         [HttpPut("{id}")]
@@ -48,11 +49,11 @@ namespace BiteBell.Controllers
             return NoContent();
         }
 
-        [HttpDelete("{id}")]
-        public async Task<ActionResult> Delete(int id)
-        {
-            await _menuItemRepo.Delete(id);
-            return NoContent();
-        }
+        //[HttpDelete("{id}")]
+        //public async Task<ActionResult> Delete(int id)
+        //{
+        //    await _menuItemRepo.Delete(id);
+        //    return NoContent();
+        //}
     }
 }

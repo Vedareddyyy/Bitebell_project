@@ -137,3 +137,5 @@ C:\AzureDemos\BiteBell\BiteBell.MenuAPI\obj\Debug\net8.0\refint\BiteBell.MenuAPI
 C:\AzureDemos\BiteBell\BiteBell.MenuAPI\obj\Debug\net8.0\BiteBell.MenuAPI.pdb
 C:\AzureDemos\BiteBell\BiteBell.MenuAPI\obj\Debug\net8.0\BiteBell.MenuAPI.genruntimeconfig.cache
 C:\AzureDemos\BiteBell\BiteBell.MenuAPI\obj\Debug\net8.0\ref\BiteBell.MenuAPI.dll
+C:\AzureDemos\BiteBell\BiteBell.MenuAPI\obj\Debug\net8.0\BiteBell.MenuAPI.sourcelink.json
+C:\AzureDemos\BiteBell\BiteBell.MenuAPI\bin\Debug\net8.0\Newtonsoft.Json.dll

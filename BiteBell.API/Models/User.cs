@@ -5,7 +5,7 @@ namespace BiteBell.Models
     public class User
     {
         [Key]
-        public Guid UserId { get; set; }
+        public Guid UserId { get; set; } = new Guid();
 
         [Required]
         public required string FullName { get; set; }
@@ -20,5 +20,8 @@ namespace BiteBell.Models
         public string? PhoneNumber { get; set; }  // Optional, so make it nullable
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
+
+        //userrole str
+        public string UserRole { get; set; }
     }
 }

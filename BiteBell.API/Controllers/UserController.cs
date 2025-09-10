@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using BiteBell.Models;
 using BiteBell.Repositories;
+using BiteBell.API.Models;
 
 namespace BiteBell.Controllers
 {
@@ -22,6 +23,17 @@ namespace BiteBell.Controllers
             return Ok(users);
         }
 
+        [HttpPost("login")]
+        public async Task<IActionResult> login(LoginDTO loginDTO)
+        {
+            var user = await _repository.Login(loginDTO);
+            if (user == null)
+            {
+                return NotFound();
+            }
+            return Ok(user);
+        }
+
         [HttpGet("{id}")]
         public async Task<ActionResult<User>> GetById(Guid id)
         {
@@ -33,14 +45,26 @@ namespace BiteBell.Controllers
         [HttpPost]
         public async Task<ActionResult> Create(User user)
         {
-            await _repository.Add(user);
-            return CreatedAtAction(nameof(GetById), new { id = user.UserId }, user);
+            try
+            {
+
+                await _repository.Add(user);
+                return CreatedAtAction(nameof(GetById), new { id = user.UserId }, user);
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult> Update(Guid id, User user)
+        public async Task<ActionResult> Update(string id, User user)
         {
-            if (id != user.UserId) return BadRequest();
+            
+            if (id != user.UserId.ToString()) 
+                return BadRequest();
+
             await _repository.Update(user);
             return NoContent();
         }

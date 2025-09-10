@@ -60,3 +60,4 @@ C:\AzureDemos\BiteBell\BiteBell.Gateway\obj\Debug\net8.0\refint\BiteBell.Gateway
 C:\AzureDemos\BiteBell\BiteBell.Gateway\obj\Debug\net8.0\BiteBell.Gateway.pdb
 C:\AzureDemos\BiteBell\BiteBell.Gateway\obj\Debug\net8.0\BiteBell.Gateway.genruntimeconfig.cache
 C:\AzureDemos\BiteBell\BiteBell.Gateway\obj\Debug\net8.0\ref\BiteBell.Gateway.dll
+C:\AzureDemos\BiteBell\BiteBell.Gateway\obj\Debug\net8.0\BiteBell.Gateway.sourcelink.json

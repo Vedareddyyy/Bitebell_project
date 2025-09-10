@@ -7,19 +7,15 @@
         "Action": "Start"
       },
       {
-        "Path": "BiteBell.OrderAPI\\BiteBell.OrderAPI.csproj",
+        "Path": "BiteBell\\BiteBell.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "BiteBell.InventoryAPI\\BiteBell.InventoryAPI.csproj",
         "Action": "Start"
       },
       {
         "Path": "BiteBell.MenuAPI\\BiteBell.MenuAPI.csproj",
-        "Action": "Start"
-      },
-      {
-        "Path": "OrderItem\\BiteBell.OrderItemAPI.csproj",
-        "Action": "Start"
-      },
-      {
-        "Path": "BiteBell.OrderStatusAPI\\BiteBell.OrderStatusAPI.csproj",
         "Action": "Start"
       }
     ]

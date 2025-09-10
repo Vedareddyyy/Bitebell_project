@@ -12,33 +12,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/OrderStatus"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/OrderStatus"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/OrderStatus"
-                  }
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       },
@@ -50,41 +24,24 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/OrderStatus"
+                "$ref": "#/components/schemas/OrderStatusDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/OrderStatus"
+                "$ref": "#/components/schemas/OrderStatusDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/OrderStatus"
+                "$ref": "#/components/schemas/OrderStatusDTO"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderStatus"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderStatus"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderStatus"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       }
@@ -107,24 +64,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderStatus"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderStatus"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderStatus"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       },
@@ -147,59 +87,21 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/OrderStatus"
+                "$ref": "#/components/schemas/OrderStatusDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/OrderStatus"
+                "$ref": "#/components/schemas/OrderStatusDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/OrderStatus"
+                "$ref": "#/components/schemas/OrderStatusDTO"
               }
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderStatus"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderStatus"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrderStatus"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "OrderStatus"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK"
@@ -210,10 +112,14 @@
   },
   "components": {
     "schemas": {
-      "OrderStatus": {
+      "OrderStatusDTO": {
+        "required": [
+          "currentStatus",
+          "orderId"
+        ],
         "type": "object",
         "properties": {
-          "id": {
+          "statusId": {
             "type": "integer",
             "format": "int32"
           },
@@ -221,9 +127,9 @@
             "type": "integer",
             "format": "int32"
           },
-          "status": {
-            "type": "string",
-            "nullable": true
+          "currentStatus": {
+            "minLength": 1,
+            "type": "string"
           },
           "updatedAt": {
             "type": "string",

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BiteBell.Models
 {
@@ -7,7 +8,7 @@ namespace BiteBell.Models
         [Key]
         public int InventoryId { get; set; }
 
-        [Required]
+        
         public int ItemId { get; set; }  // 🔗 FK to MenuItem
 
         [Required]

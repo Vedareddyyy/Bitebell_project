@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using BiteBell.Models;
 using BiteBell.Data;
+using BiteBell.API.Models;
 
 namespace BiteBell.Repositories
 {
@@ -15,14 +16,39 @@ namespace BiteBell.Repositories
             _context = context;
         }
 
-        public async Task<IEnumerable<Inventory>> GetAll()
+        public async Task<IEnumerable<InventoryDTO>> GetAll()
         {
-            return await _context.Inventories.ToListAsync();
+            var list = await _context.Inventories.ToListAsync();
+           
+
+            var inventoryDtoList = new List<InventoryDTO>();
+            foreach (var item in list)
+            {
+                var menuitem = await _context.MenuItems.FindAsync(item.ItemId);
+                InventoryDTO dto = new InventoryDTO();
+                dto.InventoryId = item.InventoryId;
+                dto.ItemId = item.ItemId;
+                dto.StockCount = item.StockCount;
+                dto.IsAvailable = item.IsAvailable;
+                dto.ItemName = menuitem?.Name;
+                inventoryDtoList.Add(dto);
+            }
+            return inventoryDtoList;
         }
 
-        public async Task<Inventory?> GetById(int id)
+        public async Task<InventoryDTO?> GetById(int id)
         {
-            return await _context.Inventories.FindAsync(id);
+            var item = await _context.MenuItems.FindAsync(id);
+
+            var inventoryitems = await _context.Inventories.FirstOrDefaultAsync(MenuItem => MenuItem.ItemId == id);
+            InventoryDTO dto = new InventoryDTO();
+            dto.InventoryId = inventoryitems.InventoryId;
+            dto.ItemId = item.ItemId;
+            dto.StockCount = inventoryitems.StockCount;
+            dto.IsAvailable = inventoryitems.IsAvailable;
+            dto.ItemName = item.Name;  
+
+            return dto;
         }
 
         public async Task Add(Inventory inventory)

@@ -1,5 +1,7 @@
-﻿using BiteBell.Data;
+﻿using BiteBell.API.Models;
+using BiteBell.Data;
 using BiteBell.Models;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -46,6 +48,13 @@ namespace BiteBell.Repositories
                 _context.Users.Remove(user);
                 await _context.SaveChangesAsync();
             }
+        }
+
+        public async Task<User> Login(LoginDTO loginDTO)
+        {
+            var user = await _context.Users
+        .FirstOrDefaultAsync(u => u.Email == loginDTO.Email && u.Password == loginDTO.Password);
+            return user;
         }
     }
 }

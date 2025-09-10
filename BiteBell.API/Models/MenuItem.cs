@@ -17,9 +17,11 @@ namespace BiteBell.Models
 
         public required string Category { get; set; }
 
-        public bool IsAvailable { get; set; } = true;
+        public string? ImageUrl { get; set; }
 
-        [Required]
-        public Guid OwnerId { get; set; } // FK → User (admin)
+        //public bool IsAvailable { get; set; } = true;
+
+        //[Required]
+        //public Guid OwnerId { get; set; } // FK → User (admin)
     }
 }

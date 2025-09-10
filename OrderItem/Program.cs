@@ -1,26 +1,24 @@
-using Microsoft.EntityFrameworkCore;
-using BiteBell.OrderItemAPI.Data;
-using BiteBell.OrderItemAPI.Interfaces;
-using BiteBell.OrderItemAPI.Repositories;
-using BiteBell.OrderItemAPI.Services;
-
 var builder = WebApplication.CreateBuilder(args);
 
-// Register DB context
-builder.Services.AddDbContext<OrderItemDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-// Register Repositories
-builder.Services.AddScoped<IOrderItemRepository, OrderItemRepository>();
-
-// Register Services
-builder.Services.AddScoped<IOrderItemService, OrderItemService>();
-
+// Add services to the container
 builder.Services.AddControllers();
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+// Configure the HTTP request pipeline
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
 app.UseHttpsRedirection();
+
 app.UseAuthorization();
+
 app.MapControllers();
+
 app.Run();

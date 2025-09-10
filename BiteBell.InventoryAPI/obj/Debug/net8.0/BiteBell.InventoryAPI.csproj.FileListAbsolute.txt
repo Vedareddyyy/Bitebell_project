@@ -137,3 +137,5 @@ C:\AzureDemos\BiteBell\BiteBell.InventoryAPI\obj\Debug\net8.0\refint\BiteBell.In
 C:\AzureDemos\BiteBell\BiteBell.InventoryAPI\obj\Debug\net8.0\BiteBell.InventoryAPI.pdb
 C:\AzureDemos\BiteBell\BiteBell.InventoryAPI\obj\Debug\net8.0\BiteBell.InventoryAPI.genruntimeconfig.cache
 C:\AzureDemos\BiteBell\BiteBell.InventoryAPI\obj\Debug\net8.0\ref\BiteBell.InventoryAPI.dll
+C:\AzureDemos\BiteBell\BiteBell.InventoryAPI\obj\Debug\net8.0\BiteBell.InventoryAPI.sourcelink.json
+C:\AzureDemos\BiteBell\BiteBell.InventoryAPI\bin\Debug\net8.0\Newtonsoft.Json.dll

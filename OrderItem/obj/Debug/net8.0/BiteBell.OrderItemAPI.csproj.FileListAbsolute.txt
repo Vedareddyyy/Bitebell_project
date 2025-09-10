@@ -132,3 +132,10 @@ C:\AzureDemos\BiteBell\OrderItem\obj\Debug\net8.0\refint\BiteBell.OrderItemAPI.d
 C:\AzureDemos\BiteBell\OrderItem\obj\Debug\net8.0\BiteBell.OrderItemAPI.pdb
 C:\AzureDemos\BiteBell\OrderItem\obj\Debug\net8.0\BiteBell.OrderItemAPI.genruntimeconfig.cache
 C:\AzureDemos\BiteBell\OrderItem\obj\Debug\net8.0\ref\BiteBell.OrderItemAPI.dll
+C:\AzureDemos\BiteBell\OrderItem\obj\Debug\net8.0\BiteBell.OrderItemAPI.sourcelink.json
+C:\AzureDemos\BiteBell\OrderItem\obj\Debug\net8.0\BiteBell.OrderItemAPI.MvcApplicationPartsAssemblyInfo.cs
+C:\AzureDemos\BiteBell\OrderItem\bin\Debug\net8.0\Microsoft.OpenApi.dll
+C:\AzureDemos\BiteBell\OrderItem\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\AzureDemos\BiteBell\OrderItem\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\AzureDemos\BiteBell\OrderItem\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\AzureDemos\BiteBell\OrderItem\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll

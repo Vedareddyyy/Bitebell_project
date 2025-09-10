@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BiteBell")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+727c9899c9a81cf95aa391ff23daecfb358c1c87")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+51d1733c47d50b9418271ca72d07c285c84f7c30")]
 [assembly: System.Reflection.AssemblyProductAttribute("BiteBell")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BiteBell")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

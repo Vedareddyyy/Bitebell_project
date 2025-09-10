@@ -137,3 +137,6 @@ C:\AzureDemos\BiteBell\BiteBell.UserAPI\obj\Debug\net8.0\refint\BiteBell.UserAPI
 C:\AzureDemos\BiteBell\BiteBell.UserAPI\obj\Debug\net8.0\BiteBell.UserAPI.pdb
 C:\AzureDemos\BiteBell\BiteBell.UserAPI\obj\Debug\net8.0\BiteBell.UserAPI.genruntimeconfig.cache
 C:\AzureDemos\BiteBell\BiteBell.UserAPI\obj\Debug\net8.0\ref\BiteBell.UserAPI.dll
+C:\AzureDemos\BiteBell\BiteBell.UserAPI\bin\Debug\net8.0\Newtonsoft.Json.dll
+C:\AzureDemos\BiteBell\BiteBell.UserAPI\obj\Debug\net8.0\BiteBell.UserAPI.sourcelink.json
+C:\AzureDemos\BiteBell\BiteBell.UserAPI\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
