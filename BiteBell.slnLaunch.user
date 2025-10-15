@@ -11,11 +11,31 @@
         "Action": "Start"
       },
       {
+        "Path": "BiteBell.MenuAPI\\BiteBell.MenuAPI.csproj",
+        "Action": "Start"
+      },
+      {
         "Path": "BiteBell.InventoryAPI\\BiteBell.InventoryAPI.csproj",
         "Action": "Start"
       },
       {
-        "Path": "BiteBell.MenuAPI\\BiteBell.MenuAPI.csproj",
+        "Path": "BiteBell.OrderAPI\\BiteBell.OrderAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "OrderItem\\BiteBell.OrderItemAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "BiteBell.OrderStatusAPI\\BiteBell.OrderStatusAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "BiteBell.PaymentAPI\\BiteBell.PaymentAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "BiteBell.UserAPI\\BiteBell.UserAPI.csproj",
         "Action": "Start"
       }
     ]

@@ -1,4 +1,4 @@
-﻿using BiteBell.UserAPI.DTOs;
+﻿  using BiteBell.UserAPI.DTOs;
 using BiteBell.UserAPI.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -39,6 +39,24 @@ namespace BiteBell.UserAPI.Controllers
             var token = new JwtSecurityTokenHandler().WriteToken(Sectoken);
             return token;
         }
+
+       
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return new ViewResult { ViewName = "Account.Register" };
+        }
+
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return new ViewResult { ViewName = "Account.Login" };
+        }
+
+
+
+
 
         [HttpPost("login")]
         public async Task<IActionResult> login(LoginDTO loginDTO)

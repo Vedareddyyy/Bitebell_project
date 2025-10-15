@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BiteBell.OrderStatusAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+74eeaec071771c7420a05609b61e73e01a2620b5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ddf83edf1fa4575917ad44f355a65b781cb259ec")]
 [assembly: System.Reflection.AssemblyProductAttribute("BiteBell.OrderStatusAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BiteBell.OrderStatusAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

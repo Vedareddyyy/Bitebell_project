@@ -1,6 +1,26 @@
 [
   {
     "ContainingType": "BiteBell.UserAPI.Controllers.UserController",
+    "Method": "Register",
+    "RelativePath": "api/User",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BiteBell.UserAPI.Controllers.UserController",
+    "Method": "Login",
+    "RelativePath": "api/User",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BiteBell.UserAPI.Controllers.UserController",
     "Method": "GetUser",
     "RelativePath": "api/User",
     "HttpMethod": "GET",
